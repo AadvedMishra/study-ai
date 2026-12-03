@@ -1,2 +1,5 @@
-streamlit
-pypdf
+streamlit>=1.35
+openai>=1.40
+pypdf>=4.2
+requests>=2.31
+beautifulsoup4>=4.12
