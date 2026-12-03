@@ -1,34 +1,23 @@
 # Deploy StudyMuse to Streamlit Community Cloud
 
-## 1. Open the deployment page
+## Configure the app entry point
 
-Use this direct deploy link:
+The custom cursor glow needs the `streamlit_app.py` entry point. If you already deployed the app with `app.py`, open your app's **Settings → General** in Streamlit Community Cloud and change **Main file path** to `streamlit_app.py`, then save. The wrapper runs `app.py` and adds the pointer-following glow overlay.
 
-https://share.streamlit.io/deploy?repository=AadvedMishra/study-ai&branch=main&mainModule=app.py
+You can also create a new deployment with this link:
 
-Sign in with GitHub and authorize Streamlit Community Cloud.
+https://share.streamlit.io/deploy?repository=AadvedMishra/study-ai&branch=main&mainModule=streamlit_app.py
 
-## 2. Choose the app settings
+## Add the private API key
 
-- Repository: `AadvedMishra/study-ai`
-- Branch: `main`
-- Main file path: `app.py`
-- App URL: choose a unique name
-
-## 3. Add the private API key
-
-Before starting the app, open **Advanced settings > Secrets** and add:
+In **Advanced settings → Secrets**, add:
 
 ```toml
 OPENAI_API_KEY = "paste-your-real-key-here"
 ```
 
-Never paste this key into GitHub code or an issue. Set a usage and spending limit with your OpenAI account.
+Never put the key in GitHub code or share it. Set an appropriate usage limit before using the app.
 
-## 4. Deploy
+## Deploy
 
-Click **Deploy**. Streamlit Community Cloud will install `requirements.txt` and launch `app.py`.
-
-## Free-tier notes
-
-Community Cloud apps can sleep when inactive and may be removed or limited if the hosting platform changes its limits. If the deployment asks for payment or a verification step, stop and ask a parent or teacher for help.
+Choose repository `AadvedMishra/study-ai`, branch `main`, and main file `streamlit_app.py`, then click **Deploy**. Streamlit installs the dependencies from `requirements.txt`.
